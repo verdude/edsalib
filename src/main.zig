@@ -165,6 +165,31 @@ pub fn main() !void {
                         } else if (pointInRect(mx, my, r3)) {
                             counters[3] += 1;
                         }
+                    } else if (event.button.button == c.SDL_BUTTON_RIGHT) {
+                        var win_w: c_int = 0;
+                        var win_h: c_int = 0;
+                        c.SDL_GetWindowSize(win, &win_w, &win_h);
+
+                        const margin: c_int = 20;
+                        const spacing: c_int = 20;
+                        const cell_w: c_int = @divTrunc(win_w - margin * 2 - spacing, 2);
+                        const cell_h: c_int = @divTrunc(win_h - margin * 2 - spacing, 2);
+                        const r0 = c.SDL_Rect{ .x = margin, .y = margin, .w = cell_w, .h = cell_h };
+                        const r1 = c.SDL_Rect{ .x = margin + cell_w + spacing, .y = margin, .w = cell_w, .h = cell_h };
+                        const r2 = c.SDL_Rect{ .x = margin, .y = margin + cell_h + spacing, .w = cell_w, .h = cell_h };
+                        const r3 = c.SDL_Rect{ .x = margin + cell_w + spacing, .y = margin + cell_h + spacing, .w = cell_w, .h = cell_h };
+
+                        const mx: i32 = event.button.x;
+                        const my: i32 = event.button.y;
+                        if (pointInRect(mx, my, r0)) {
+                            if (counters[0] > 0) counters[0] -= 1;
+                        } else if (pointInRect(mx, my, r1)) {
+                            if (counters[1] > 0) counters[1] -= 1;
+                        } else if (pointInRect(mx, my, r2)) {
+                            if (counters[2] > 0) counters[2] -= 1;
+                        } else if (pointInRect(mx, my, r3)) {
+                            if (counters[3] > 0) counters[3] -= 1;
+                        }
                     }
                 },
                 else => {},
